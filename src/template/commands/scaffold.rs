@@ -1,5 +1,5 @@
 use std::{
-    fs::{File, OpenOptions},
+    fs::{File, OpenOptions, create_dir_all},
     io::Write,
     process,
 };
@@ -36,6 +36,13 @@ pub fn handle(day: Day, overwrite: bool) {
     let input_path = format!("data/inputs/{day}.txt");
     let example_path = format!("data/examples/{day}.txt");
     let module_path = format!("src/bin/{day}.rs");
+
+    for dir in ["data/inputs", "data/examples", "src/bin"] {
+        if let Err(e) = create_dir_all(dir) {
+            eprintln!("Failed to create directory \"{dir}\": {e}");
+            process::exit(1);
+        }
+    }
 
     let mut file = match safe_create_file(&module_path, overwrite) {
         Ok(file) => file,
